@@ -75,10 +75,14 @@ def parse_line(line: str) -> Command | None:
     if not line or line.startswith("#"):
         return None
     line = line.lstrip("-*• ").strip()  # tolerate bullet lists
+    if not line:
+        return None
     try:
         parts = shlex.split(line, posix=True)
     except ValueError as e:
         raise CommandError(f"cannot parse {line!r}: {e}") from None
+    if not parts:
+        return None
     name, rest = parts[0].lower(), parts[1:]
     name = {"doubleclick": "double_click", "rightclick": "right_click", "key": "press",
             "hotkey": "press", "launch": "open", "finish": "done"}.get(name, name)

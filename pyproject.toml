@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "winfall"
 version = "0.1.0"
-description = "A Freefall-style screen agent for Windows: Claude sees your screen and clicks, types and scrolls, behind a safety gate."
+description = "A Freefall-style voice and screen agent for Windows: Gemini or Claude sees your screen and clicks, types and scrolls, behind a safety gate."
 requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = [

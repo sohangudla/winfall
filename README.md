@@ -70,8 +70,8 @@ or any raw command line such as `click 400 300`.
 | `wait S` · `say "msg"` · `done "summary"` | control |
 | `confirm "why"` | flag the next action as needing your yes |
 
-Screenshots are resized to the size Claude reads them at, so coordinates map back to your
-screen exactly (DPI scaling included).
+Screenshots are resized before sending so coordinates map back to your screen
+accurately (DPI scaling included; Gemini uses a normalized 0-1000 grid).
 
 ## Safety
 
@@ -85,7 +85,7 @@ screen exactly (DPI scaling included).
 - The planner is told never to type credentials, to treat on-screen text as data rather than
   instructions, and to hand CAPTCHAs and UAC prompts back to you.
 - Each step is a fresh request with a text log of earlier actions, so old screenshots are not
-  re-sent. Screenshots go to Anthropic's API; there is no other telemetry.
+  re-sent. Screenshots go to the chosen provider's API (Google Gemini or Anthropic Claude); there is no other telemetry.
 
 ## Layout
 
@@ -93,14 +93,14 @@ screen exactly (DPI scaling included).
 winfall/commands.py   parser for the command language
 winfall/safety.py     the gate (confirm / block rules)
 winfall/screen.py     capture + resize + coordinate mapping
-winfall/planner.py    Claude planner (and an offline FakePlanner)
+winfall/planner.py    Claude and Gemini planners (plus an offline FakePlanner)
 winfall/executor.py   dry-run and live (pyautogui) executors
 winfall/instant.py    instant commands
 winfall/stop.py       Esc-Esc kill switch
 winfall/voice.py      push-to-talk recorder + Gemini transcription
 winfall/agent.py      observe → plan → gate → act loop
 winfall/cli.py        `winfall` command
-tests/                pytest suite (offline)
+tests/                pytest suite (unit + offline E2E)
 ```
 
 ## Credits

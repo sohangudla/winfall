@@ -85,6 +85,9 @@ def doctor() -> int:
             ok = False
             print(f"  !!  {mod}: {e}")
     creds = os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")
+    gcreds = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+    print("  ok  GEMINI_API_KEY set" if gcreds else
+          "  ..  no GEMINI_API_KEY; get a free key at aistudio.google.com/apikey")
     print("  ok  ANTHROPIC_API_KEY set" if creds else
           "  ..  no ANTHROPIC_API_KEY; fine if you signed in with `ant auth login`")
     try:
@@ -150,7 +153,7 @@ def run_task(agent, task: str, speak: bool = False, audio: bytes | None = None) 
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser(prog="winfall", description="Voice-free, keyboard-first screen agent for Windows.")
+    p = argparse.ArgumentParser(prog="winfall", description="Voice and screen agent for Windows.")
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="cmd")
     r = sub.add_parser("run", help="run one task (or start a prompt if none given)")
@@ -182,7 +185,7 @@ def main(argv=None) -> int:
         print(f"\nwinfall would pick: {g.pick_model()}")
         return 0
     if args.cmd is None:
-        args = p.parse_args(["run"] + (argv or sys.argv[1:]))
+        args = p.parse_args(["run"] + (sys.argv[1:] if argv is None else argv))
 
     if args.provider is None:
         import os
