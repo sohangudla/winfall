@@ -11,6 +11,12 @@ action passes a safety check first.
 ![Gemini or Claude](https://img.shields.io/badge/AI-Gemini%20%7C%20Claude-8E75B2)
 [![MIT license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+<p align="center">
+  <img src="docs/demo.gif" width="640"
+       alt="Winfall opening Chrome, choosing a profile and searching YouTube Music for Anirudh Ravichander">
+  <br><sub><i>"Open Chrome, click the Sohan profile, go to music.youtube.com and search for Anirudh Ravichander" (2× speed)</i></sub>
+</p>
+
 > Inspired by [Freefall](https://github.com/walidboulanouar/freefall), an open-source voice and
 > screen agent for macOS. Winfall brings the same idea to Windows. See [Credits](#credits).
 
