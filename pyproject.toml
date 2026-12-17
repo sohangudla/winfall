@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "winfall"
+version = "0.1.0"
+description = "A Freefall-style screen agent for Windows: Claude sees your screen and clicks, types and scrolls, behind a safety gate."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "anthropic",
+  "mss>=9",
+  "pillow>=10",
+  "pyautogui>=0.9.54",
+  "pynput>=1.7",
+  "pyperclip>=1.8",
+  "google-genai>=1.0",
+  "pyaudio>=0.2.14",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+winfall = "winfall.cli:main"
+
+[tool.setuptools]
+packages = ["winfall"]
