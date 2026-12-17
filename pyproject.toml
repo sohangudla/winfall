@@ -19,6 +19,20 @@ dependencies = [
   "pyaudio>=0.2.14",
 ]
 
+readme = "README.md"
+keywords = ["ai-agent", "voice-assistant", "computer-use", "windows", "gemini", "claude", "automation"]
+classifiers = [
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Desktop Environment",
+]
+
+[project.urls]
+Homepage = "https://github.com/sohangudla/winfall"
+Issues = "https://github.com/sohangudla/winfall/issues"
+Inspiration = "https://github.com/walidboulanouar/freefall"
+
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 

@@ -1,0 +1,10 @@
+name: Feature idea
+description: Something you'd like Winfall to do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to say to Winfall, and what should happen?
+    validations:
+      required: true
