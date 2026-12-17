@@ -15,6 +15,7 @@ action passes a safety check first.
   <img src="docs/demo.gif" width="640"
        alt="Winfall opening Chrome, choosing a profile and searching YouTube Music for Anirudh Ravichander">
   <br><sub><i>"Open Chrome, click the Sohan profile, go to music.youtube.com and search for Anirudh Ravichander" (2× speed)</i></sub>
+  <br><br>🎬 <b><a href="docs/winfall-explainer.mp4">Watch the 46-second animated explainer: how it works</a></b>
 </p>
 
 > Inspired by [Freefall](https://github.com/walidboulanouar/freefall), an open-source voice and
@@ -123,6 +124,8 @@ To use **Claude** instead, sign in with Anthropic's `ant auth login` or set `ANT
 then add `--provider claude`.
 
 ## ⚙️ How it works
+
+🎬 Prefer a video? [Watch the animated explainer](docs/winfall-explainer.mp4) (46 s, with sound).
 
 ```
  voice / text
