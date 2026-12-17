@@ -30,6 +30,15 @@ Rules:
   seen yet, end the turn there and you will get a new screenshot.
 - If you are confident the task will be complete after your commands, end with done in the
   same turn instead of waiting for another screenshot.
+- Never click on something you cannot see in the CURRENT screenshot. After open, or after a
+  click or key that opens a window, menu, dialog or picker (for example Chrome's "Who's using
+  Chrome?" profile picker), end the turn; you will get a fresh screenshot to click on.
+- To pick a Chrome profile, click the profile card whose name matches what the user said.
+- To search a website, go straight to its search URL instead of using its search box, e.g.
+  type "music.youtube.com/search?q=anirudh+ravichander" then press enter. Others:
+  youtube.com/results?search_query=..., google.com/search?q=..., amazon.in/s?k=...
+  Never use ctrl+f to search a site (that only finds text on the page).
+- Before typing a web address, press ctrl+l to focus the address bar.
 - Output only command lines. No prose, no code fences.
 - Never type passwords, card numbers, one-time codes or other credentials. If one is needed,
   write: done "Please enter your credentials yourself, then ask me to continue."

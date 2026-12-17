@@ -10,6 +10,19 @@ from .commands import parse_plan
 from .safety import Gate
 
 
+POINTER = {"click", "double_click", "right_click", "drag", "move"}
+SCREEN_KEYS = {"enter", "win", "tab", "escape", "f5", "t", "w", "n"}
+
+
+def changes_screen(cmd) -> bool:
+    """Commands after which earlier screenshot coordinates can no longer be trusted."""
+    if cmd.name in ("open", "click", "double_click", "right_click", "drag"):
+        return True
+    if cmd.name == "press":
+        return bool(set(cmd.args) & SCREEN_KEYS) or "alt" in cmd.args or "ctrl" in cmd.args
+    return False
+
+
 @dataclass
 class Result:
     status: str                 # done | stopped | max_steps | error
@@ -63,6 +76,7 @@ class Agent:
             if not cmds:
                 history.append("(no valid commands; write commands from the list)")
                 continue
+            changed = False  # has this turn already changed what is on screen?
             for cmd in cmds:
                 if self.stop.is_set():
                     return Result("stopped", "stopped by Esc Esc", history)
@@ -79,6 +93,13 @@ class Agent:
                 if cmd.name == "done":
                     history.append(str(cmd))
                     return Result("done", cmd.text, history)
+                if changed and cmd.name in POINTER:
+                    # The model chose these coordinates from a screenshot that is now out of
+                    # date (e.g. Chrome's profile picker had not opened yet). Look again first.
+                    self.log(f"  - {cmd}  [deferred: screen changed, taking a new screenshot]")
+                    history.append(f"(stopped before `{cmd}`: the screen changed, so look at the "
+                                   "new screenshot and give fresh coordinates)")
+                    break
                 ok, note = self.gate.check(cmd)
                 if not ok:
                     self.log(f"  - {cmd}  [{note}]")
@@ -91,5 +112,7 @@ class Agent:
                 except Exception as e:  # e.g. pyautogui fail-safe
                     return Result("error", f"{type(e).__name__}: {e}", history)
                 history.append(f"{cmd} -> {out}")
+                if changes_screen(cmd):
+                    changed = True
             time.sleep(self.settle)
         return Result("max_steps", f"stopped after {self.max_steps} steps", history)

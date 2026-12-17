@@ -183,3 +183,20 @@ def test_voice_heard_line_sets_task():
     a2 = Agent(type("Q", (), {"plan": lambda s, *a, **k: 'heard ""'})(), DryRunExecutor(logs.append),
                Gate(lambda q: True, False), lambda: Frame("", 1, 1, 1, 1), logs.append, settle=0)
     assert a2.run("", audio=b"x").summary == "didn't catch that"
+
+
+def test_clicks_after_screen_change_wait_for_new_screenshot():
+    # Step 1 opens Chrome and tries to click the profile picker blind; that click must wait.
+    a, logs = _agent(['open "Chrome"\nwait 2\nclick 900 40\ndone "x"',
+                      'click 450 300\ndone "picked profile"'])
+    res = a.run("open chrome and pick the Sohan profile")
+    assert res.summary == "picked profile"
+    ran = [h for h in res.history if "->" in h]
+    assert ran == ['open "Chrome" -> ok (dry run)', 'wait 2 -> ok (dry run)',
+                   'click 450 300 -> ok (dry run)']
+    assert any("deferred" in l for l in logs)
+
+
+def test_typing_after_open_is_not_deferred():
+    a, _ = _agent(['open "Notepad"\nwait 1\ntype "hi"\ndone "ok"'])
+    assert a.run("write hi in notepad").status == "done"
